@@ -1,0 +1,46 @@
+set,model,r2_c_committed,r2_c_rerun,abs_diff_r2_c,abs_diff_r2_apparent,same_formula,same_significant,status
+Reproduction (authors' data),hadoop-2.6 CAT.BASE,0.330871899407769,0.330871899407769,0.0,0.0,True,True,OK
+Reproduction (authors' data),hibernate-5.0 CAT.BASE,0.210552320641935,0.210552320641935,0.0,0.0,True,True,OK
+Reproduction (authors' data),umbraco-7.6 CAT.BASE,0.0902980491030059,0.0902980491030058,9.71445146547012e-17,0.0,True,True,OK
+Reproduction (authors' data),hadoop-2.6 CAT.BSAP,0.351096588594016,0.351096588594016,0.0,0.0,True,True,OK
+Reproduction (authors' data),hibernate-5.0 CAT.BSAP,0.232711003403777,0.232711003403777,0.0,0.0,True,True,OK
+Reproduction (authors' data),umbraco-7.6 CAT.BSAP,0.175991247302347,0.175991247302347,0.0,0.0,True,True,OK
+Reproduction (authors' data),hadoop-2.6 CAT.BSFC,0.371698990843659,0.371698990843659,0.0,0.0,True,True,OK
+Reproduction (authors' data),hibernate-5.0 CAT.BSFC,0.278575906696699,0.278575906696699,0.0,0.0,True,True,OK
+Reproduction (authors' data),umbraco-7.6 CAT.BSFC,0.0885771316446581,0.0885771316446582,1.1102230246251565e-16,0.0,True,True,OK
+hibernate-5.1 as released,hibernate-5.1 CAT.BASE,0.237615425267573,0.237615425267573,0.0,0.0,True,True,OK
+hibernate-5.1 as released,hibernate-5.1 CAT.BSAP,0.263934287007984,0.263934287007984,0.0,0.0,True,True,OK
+hibernate-5.1 as released,hibernate-5.1 CAT.BSFC,0.275240324934959,0.275240324934959,0.0,9.992007221626409e-16,True,True,OK
+hibernate-5.1 S1,hibernate-5.1 CAT.BASE,0.237615425267573,0.237615425267573,0.0,0.0,True,True,OK
+hibernate-5.1 S1,hibernate-5.1 CAT.BSAP,0.263934287007984,0.263934287007984,0.0,0.0,True,True,OK
+hibernate-5.1 S1,hibernate-5.1 CAT.BSFC,0.275240324934959,0.275240324934959,0.0,9.992007221626409e-16,True,True,OK
+hibernate-5.1 strict labels,hibernate-5.1 CAT.BASE,0.209002755725162,0.209002755725162,0.0,9.992007221626409e-16,True,True,OK
+hibernate-5.1 strict labels,hibernate-5.1 CAT.BSAP,0.250324322402367,0.250324322402366,9.992007221626409e-16,0.0,True,True,OK
+hibernate-5.1 strict labels,hibernate-5.1 CAT.BSFC,0.262905741851827,0.262905741851827,0.0,0.0,True,True,OK
+zookeeper-release-3.6.0 as released,zookeeper-release-3.6.0 CAT.BASE,0.42275205904521,0.42275205904521,0.0,0.0,True,True,OK
+zookeeper-release-3.6.0 as released,zookeeper-release-3.6.0 CAT.BSAP,0.417017764592028,0.417017764592029,9.992007221626409e-16,0.0,True,True,OK
+zookeeper-release-3.6.0 as released,zookeeper-release-3.6.0 CAT.BSFC,0.0408929495321169,0.0408929495321169,0.0,0.0,True,True,OK
+zookeeper-release-3.6.0 S1,zookeeper-release-3.6.0 CAT.BASE,0.42275205904521,0.42275205904521,0.0,0.0,True,True,OK
+zookeeper-release-3.6.0 S1,zookeeper-release-3.6.0 CAT.BSAP,0.417017764592028,0.417017764592029,9.992007221626409e-16,0.0,True,True,OK
+zookeeper-release-3.6.0 S1,zookeeper-release-3.6.0 CAT.BSFC,0.457994731252388,0.457994731252388,0.0,9.992007221626409e-16,True,True,OK
+zookeeper-release-3.6.0 strict labels,zookeeper-release-3.6.0 CAT.BASE,0.306339125906209,0.306339125906209,0.0,0.0,True,True,OK
+zookeeper-release-3.6.0 strict labels,zookeeper-release-3.6.0 CAT.BSAP,0.301380151991302,0.301380151991302,0.0,0.0,True,True,OK
+zookeeper-release-3.6.0 strict labels,zookeeper-release-3.6.0 CAT.BSFC,0.062668782529374,0.062668782529374,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 as released,zookeeper-release-3.7.0 CAT.BASE,0.417308828792773,0.417308828792773,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 as released,zookeeper-release-3.7.0 CAT.BSAP,0.046849875182028,0.0468498751820279,1.0408340855860843e-16,0.0,True,True,OK
+zookeeper-release-3.7.0 as released,zookeeper-release-3.7.0 CAT.BSFC,,,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 S1,zookeeper-release-3.7.0 CAT.BASE,0.417308828792773,0.417308828792773,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 S1,zookeeper-release-3.7.0 CAT.BSAP,0.412598767919088,0.412598767919088,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 S1,zookeeper-release-3.7.0 CAT.BSFC,0.413476376063485,0.413476376063485,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 strict labels,zookeeper-release-3.7.0 CAT.BASE,0.38336617222629,0.38336617222629,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 strict labels,zookeeper-release-3.7.0 CAT.BSAP,,,0.0,0.0,True,True,OK
+zookeeper-release-3.7.0 strict labels,zookeeper-release-3.7.0 CAT.BSFC,0.102976245338288,0.102976245338288,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 as released,zookeeper-release-3.9.0 CAT.BASE,0.232529482722144,0.232529482722144,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 as released,zookeeper-release-3.9.0 CAT.BSAP,0.157368777911192,0.157368777911192,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 as released,zookeeper-release-3.9.0 CAT.BSFC,0.0925441089678706,0.0925441089678709,2.914335439641036e-16,9.992007221626409e-16,True,True,OK
+zookeeper-release-3.9.0 S1,zookeeper-release-3.9.0 CAT.BASE,0.232529482722144,0.232529482722144,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 S1,zookeeper-release-3.9.0 CAT.BSAP,0.230817500647109,0.230817500647109,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 S1,zookeeper-release-3.9.0 CAT.BSFC,0.250126105612685,0.250126105612685,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 strict labels,zookeeper-release-3.9.0 CAT.BASE,0.223276340868048,0.223276340868049,9.992007221626409e-16,0.0,True,True,OK
+zookeeper-release-3.9.0 strict labels,zookeeper-release-3.9.0 CAT.BSAP,0.190233942575258,0.190233942575258,0.0,0.0,True,True,OK
+zookeeper-release-3.9.0 strict labels,zookeeper-release-3.9.0 CAT.BSFC,0.0642346505340193,0.0642346505340194,9.71445146547012e-17,0.0,True,True,OK

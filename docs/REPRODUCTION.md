@@ -480,3 +480,43 @@ revised for Hibernate 5.1.
 `# Handled with Throw with New` were significant in every run. Only the same 6 flow metrics vary (as on ZooKeeper);
 all catch and throws metrics are identical. Decision rule R1 occurred on its predictor condition (R² change 0.014 <
 0.02): the Hibernate flow result is stable in direction and analyzer-dependent in detail.
+
+## 10. Final report checks (2026-11-26 to 2026-12-13)
+
+Rules R6–R8 were committed in `3f8d345` before these checks were run (`docs/DECISION_RULES.md`).
+
+### 10.1 R6: strict-label RQ3 with five new seeds
+
+`train_eval.py --seed S` (S = 2019…2023) on `results/new/<id>/strict/fixed/` for the 4 new releases, 5-fold CV × 10,
+Holm within each release and metric; summary by `python src/ml/multiseed_summary.py` → `results/multiseed_rq3.{csv,md}`.
+The random-forest TRAD+AP PR-AUC gain on Hibernate 5.1 is Holm-significant in 3 of 5 seeds (2019, 2020, 2021;
+ΔPR-AUC +0.066 to +0.080 in all five). **Rule R6: not kept; RQ3 reverts to a null result.** Over all seeds, 12 of 360
+PR-AUC/ROC-AUC tests are significant gains (all random forest, Hibernate 5.1) and 11 significant losses (all logistic
+regression, ZooKeeper); no F1 test is significant. The most consistent gain is ROC-AUC with TRAD+FLOW on Hibernate 5.1
+(4 of 5 seeds, +0.069), outside the rule's primary metric; it is reported as exploratory.
+
+### 10.2 R7: bootstrap interval for the Hibernate 5.1 R² increase
+
+`run_original.R fixed --dump-models` saves each presented model's data and final formula; `bootstrap_r2_increase.R`
+refits them on 1,000 resamples of the 404 files (seed 2018) → `results/new/hibernate-5.1/bootstrap_r2/`. Apparent
+R² increase: BSFC − BASE +0.043 [−0.002, +0.110] (96.6% of resamples > 0); BSAP − BASE +0.022 [−0.017, +0.086]
+(82.2%). **Rule R7: both intervals include 0; the Hibernate RQ1/RQ2 result is downgraded from Moderate to Weak.**
+
+### 10.3 R8: fresh clone and newly created environment
+
+`bash src/reproduce/rerun_check.sh <repo> <commit> <empty dir>` clones the repository, creates a new conda environment
+from `environment.yml`, fetches the authors' package (SHA-256 check), runs the unit tests, regenerates the Phase 0
+reproduction, the models of the 4 new releases (as released, S1, strict labels), the R7 interval and RQ3 on
+ZooKeeper 3.7.0, and compares them with the committed results (`src/reproduce/compare_rerun.py`).
+
+The first attempt failed while creating the environment: `mkl=2026.2.0` has been withdrawn from conda-forge, and its
+replacement 2026.2.1 needs a newer `tbb`. `environment.yml` now pins `mkl=2026.1.0`; a dry-run solve shows that no
+other package changes (`docs/ENVIRONMENT.md`).
+Second attempt (2026-12-13, commit `bf7a9cb`, 31.5 min in total, log `results/rerun_check/rerun_check.log`): the new
+environment was created (Python 3.11.17, R 4.3.3, rms 6.8.1; ModelMetrics fix applied), all 7 SHA-256 sums matched,
+the 12 unit tests passed, and the Phase 0 reproduction took 5.8 min (36.7 min on 2026-10-24). All 45 models (Phase 0;
+4 releases × as released, S1, strict labels), the R7 interval and the 12 ZooKeeper 3.7.0 RQ3 means are identical to
+the committed results (max |Δ R²| = 0.0000; identical formulas and significant predictors, 45/45).
+**Rule R8: nothing flagged** (`results/rerun_check/rerun_comparison.md`). Limitation: same machine (no second laptop
+was available), so this tests the repository, the data and the dependency specification, not another OS or CPU.
+

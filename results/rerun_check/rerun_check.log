@@ -1,0 +1,181 @@
+=== 2026-12-13 15:50:42 clone d:/Software Maint Project/exception-handling-replication @ bf7a9cb
+commit bf7a9cb43083eb392668df3ad940eb1edf6833f7
+=== 2026-12-13 15:50:53 create a fresh conda environment from environment.yml
+3 channel Terms of Service accepted
+Channels:
+ - conda-forge
+ - defaults
+Platform: win-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+Installing pip dependencies: ...working... done
+=== 2026-12-13 15:55:36 Windows: ModelMetrics CRAN binary (docs/ENVIRONMENT.md)
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.3/ModelMetrics_1.2.2.2.zip'
+Content type 'application/zip' length 495824 bytes (484 KB)
+==================================================
+downloaded 484 KB
+package 'ModelMetrics' successfully unpacked and MD5 sums checked
+The downloaded binary packages are in
+	<R temp dir>\downloaded_packages
+environment <work dir>\env
+Python 3.11.17
+R version 4.3.3 (2024-02-29 ucrt) rms 6.8.1 
+=== 2026-12-13 15:55:47 fetch the authors' package (SHA-256 check)
+eh-model-defects2018-0-DataSourcesAnalysis.html: OK
+eh-model-defects2018-1-Model_Construction.html: OK
+eh-model-defects2018_cr.pdf: OK
+eh-model-defects2018_data_without_missing.zip: OK
+eh-model-defects2018_scripts_with_input_data.zip: OK
+bin/JTratch-Rel.zip: OK
+bin/NTratch-Rel.zip: OK
+JTratch @ af7c232f5e77de143a5a00e1d9b3151c22ebfc66
+NTratch @ 6f6e9722979f374228723cd3ad13f07cbff1d0c1
+OK
+fetch_package.sh: all checksums OK
+=== 2026-12-13 15:56:07 unit tests
+Ran 12 tests in 0.017s
+OK
+=== 2026-12-13 15:56:23 Phase 0 reproduction (fixed)
+Input: <work dir>\repo\external\scripts_with_input_data\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_reproduce_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+=== 2026-12-13 16:02:15 models hibernate-5.1 (as released, S1, strict)
+Input: <work dir>\repo\data\new\hibernate-5.1\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_hibernate-5.1_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Input: <work dir>\repo\data\new\hibernate-5.1\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_hibernate-5.1_fixed_forcesig/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Sensitivity S1: enabled keep-significant branch at construction_functions.R lines 285, 302
+Input: <work dir>\repo\data\new\hibernate-5.1\input_strict 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_strict_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+=== 2026-12-13 16:07:44 models zookeeper-release-3.6.0 (as released, S1, strict)
+Input: <work dir>\repo\data\new\zookeeper-release-3.6.0\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_zookeeper-release-3.6.0_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Input: <work dir>\repo\data\new\zookeeper-release-3.6.0\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_zookeeper-release-3.6.0_fixed_forcesig/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Sensitivity S1: enabled keep-significant branch at construction_functions.R lines 285, 302
+Input: <work dir>\repo\data\new\zookeeper-release-3.6.0\input_strict 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_strict_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+=== 2026-12-13 16:09:47 models zookeeper-release-3.7.0 (as released, S1, strict)
+Input: <work dir>\repo\data\new\zookeeper-release-3.7.0\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_zookeeper-release-3.7.0_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Input: <work dir>\repo\data\new\zookeeper-release-3.7.0\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_zookeeper-release-3.7.0_fixed_forcesig/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Sensitivity S1: enabled keep-significant branch at construction_functions.R lines 285, 302
+Input: <work dir>\repo\data\new\zookeeper-release-3.7.0\input_strict 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_strict_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+=== 2026-12-13 16:11:54 models zookeeper-release-3.9.0 (as released, S1, strict)
+Input: <work dir>\repo\data\new\zookeeper-release-3.9.0\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_zookeeper-release-3.9.0_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Input: <work dir>\repo\data\new\zookeeper-release-3.9.0\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_zookeeper-release-3.9.0_fixed_forcesig/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Sensitivity S1: enabled keep-significant branch at construction_functions.R lines 285, 302
+Input: <work dir>\repo\data\new\zookeeper-release-3.9.0\input_strict 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_strict_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+=== 2026-12-13 16:14:14 R7 bootstrap (Hibernate 5.1)
+Input: <work dir>\repo\data\new\hibernate-5.1\input 
+Warning message:
+In readLines(af) :
+  incomplete final line found on '<work dir>\repo/build/reproduce_r7_fixed/analysis_functions.R'
+Applied R>=4.3 compatibility patch at analysis_functions.R line 270; empty-model guard (D7) before line 223
+Patched construction_functions.R line 223
+Rows paired by position; 5 shared columns identical across models
+      comparison   observed       ci_low    ci_high share_resamples_above_zero
+BSFC BSFC - BASE 0.04346152 -0.001989298 0.11049790                      0.966
+BSAP BSAP - BASE 0.02248153 -0.016997657 0.08601258                      0.822
+     failed_fits resamples files includes_zero
+BSFC           0      1000   404          TRUE
+BSAP           0      1000   404          TRUE
+=== 2026-12-13 16:16:20 RQ3 on ZooKeeper 3.7.0 (seed 2018, 5x10 CV)
+zookeeper-release-3.7.0: n=169 defective=17 (10.1%)
+  TRAD       LR   PR-AUC=0.592
+  TRAD       RF   PR-AUC=0.560
+  TRAD       XGB  PR-AUC=0.552
+  TRAD+FLOW  LR   PR-AUC=0.604
+  TRAD+FLOW  RF   PR-AUC=0.610
+  TRAD+FLOW  XGB  PR-AUC=0.604
+  TRAD+AP    LR   PR-AUC=0.461
+  TRAD+AP    RF   PR-AUC=0.644
+  TRAD+AP    XGB  PR-AUC=0.668
+  TRAD+EH    LR   PR-AUC=0.587
+  TRAD+EH    RF   PR-AUC=0.654
+  TRAD+EH    XGB  PR-AUC=0.706
+wrote rerun_check/zookeeper-release-3.7.0/ml/ml_results.{csv,md}, ml_uplift.csv, ml_folds.csv
+=== 2026-12-13 16:22:12 compare with the committed results
+# Check R8: fresh-clone rerun vs. committed results
+Models compared: 45; max |Δ optimism-reduced R²| = 0.0000; max |Δ apparent R²| = 0.0000; identical final formulas: 45/45; identical significant predictors: 45/45.
+Rule R8 (tolerance ±0.005 R²): **0 result(s) flagged**.
+| Model set | Models | max Δ R² (opt.-reduced) | max Δ R² (apparent) | Same formulas | Status |
+|---|---:|---:|---:|---:|---|
+| Reproduction (authors' data) | 9 | 0.0000 | 0.0000 | 9/9 | OK |
+| hibernate-5.1 as released | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| hibernate-5.1 S1 | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| hibernate-5.1 strict labels | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.6.0 as released | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.6.0 S1 | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.6.0 strict labels | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.7.0 as released | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.7.0 S1 | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.7.0 strict labels | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.9.0 as released | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.9.0 S1 | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| zookeeper-release-3.9.0 strict labels | 3 | 0.0000 | 0.0000 | 3/3 | OK |
+| Other check | max abs. difference | Status |
+|---|---:|---|
+| R7 bootstrap BSFC - BASE | 0.0000 | OK |
+| R7 bootstrap BSAP - BASE | 0.0000 | OK |
+| RQ3 ZooKeeper 3.7.0 (12 learner x feature-set means) | 0.0000 | OK |
+=== 2026-12-13 16:22:14 done

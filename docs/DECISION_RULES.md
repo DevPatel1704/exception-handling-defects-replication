@@ -31,3 +31,15 @@ rule is the evidence that it predates the result.
 * **R8, second-machine rerun of the final tag.** Clone the final tag on a second laptop, create the environment from
   `environment.yml`, run the unit tests and regenerate the models and tables from the committed inputs. Any number that
   changes by more than ±0.005 R² is flagged as not reproducible.
+
+## Outcomes (recorded after the checks were run)
+
+| Rule | Outcome | Evidence |
+|---|---|---|
+| R1 | Not triggered: largest BSFC change 0.014 < 0.02; % Propagated significant in all 4 runs (one run added % Throw Statement) | `results/new/hibernate-5.1/variance/` |
+| R2, R5 | Consistency checks (written after the results): no reversal of the Hibernate ordering on strict labels; S1 and the released code do not disagree in sign | `results/contexts_summary.md` |
+| R3 | Triggered once (RF TRAD+AP PR-AUC on Hibernate 5.1, p_Holm = 0.036), which led to R6 | `results/new/hibernate-5.1/strict/ml/` |
+| R4 | Not triggered for the numbers checked (clean clone of `18a470d`) | `docs/REPRODUCTION.md` §9.8 |
+| R6 | Significant in 3 of 5 seeds → **RQ3 reverts to a null result** | `results/multiseed_rq3.md` |
+| R7 | Both intervals include 0 → **Hibernate RQ1/RQ2 downgraded from Moderate to Weak** | `results/new/hibernate-5.1/bootstrap_r2/` |
+| R8 | Fresh clone of `bf7a9cb` and a new environment from `environment.yml` (same machine; no second laptop available): 45/45 models, the R7 interval and RQ3 on ZooKeeper 3.7.0 identical → **nothing flagged**. The first attempt found a withdrawn `mkl` pin, fixed in `bf7a9cb` | `results/rerun_check/` |

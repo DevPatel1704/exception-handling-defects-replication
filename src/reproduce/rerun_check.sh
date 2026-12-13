@@ -12,7 +12,7 @@
 #    any optimism-reduced R2 that differs by more than 0.005 is flagged as not reproducible (rule R8).
 #
 # Usage: bash src/reproduce/rerun_check.sh <source repo path or URL> <ref> <work dir>
-# Time: ~25 min for the environment, ~37 min for the reproduction, ~15 min for the rest (12-core laptop).
+# Time: ~32 min on a 12-core laptop with a warm conda package cache (environment 5 min, reproduction 6-37 min, rest 20 min).
 set -euo pipefail
 SRC="${1:?source repository}"; REF="${2:-HEAD}"; WORK="${3:?work dir}"
 mkdir -p "$WORK"; WORK="$(cd "$WORK" && pwd)"

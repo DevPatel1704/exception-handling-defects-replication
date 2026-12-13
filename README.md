@@ -17,32 +17,45 @@ optimism-reduced Nagelkerke R². No causal claims.
 | RQ3 (extension) | Do EH metrics improve ML *prediction* over traditional metrics? | Phase A |
 | RQ4 (extension) | Which EH features drive predictions (SHAP), and do they agree with RQ1–2? | Phase A |
 
-## Headline results (Milestone 3, 2026-11-08)
+## Final report and results (2026-12-13, tag `final-paper`)
 
-Milestone 3 report: [`docs/reports/Milestone3_Group8_Report.pdf`](docs/reports/Milestone3_Group8_Report.pdf).
-All contexts side by side: [`results/contexts_summary.md`](results/contexts_summary.md) and
-[`results/figures/`](results/figures/). What changed since Milestone 2: [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md) §9.
+Final paper: [`docs/reports/Final_Group8_Report.pdf`](docs/reports/Final_Group8_Report.pdf) (Word source:
+`docs/reports/Final_Group8_Report.docx`). Earlier milestone reports are in `docs/reports/`. All contexts side by side:
+[`results/contexts_summary.md`](results/contexts_summary.md); figures in [`results/figures/`](results/figures/);
+decision rules and their outcomes in [`docs/DECISION_RULES.md`](docs/DECISION_RULES.md).
 
-* **Reproduction (authors' data):** the released R scripts contain a one-line bug that makes "BSFC" a copy of BSAP.
-  With it fixed, **all 9 Table 4 R² values reproduce within ±0.004 and all 35 Table 5 entries (Wald χ², effects) to
-  rounding.** → [`results/reproduction_comparison.md`](results/reproduction_comparison.md)
-* **New contexts (our data, 4 releases):** Hibernate 5.1.0 keeps the paper's ordering (BASE 0.238 < BSAP 0.264 <
-  BSFC 0.275). On ZooKeeper 3.6.0 / 3.7.0 / 3.9.0 the EH models fall *below* BASE, but only because the released code
-  drops a BASE-significant metric; applying the paper's own rule (sensitivity S1) puts them at or slightly above BASE
-  (BSFC +0.035 / −0.004 / +0.017).
-* **RQ3 (prediction):** after Holm correction **no learner gains from EH metrics in any of the 7 contexts** (1 of
-  189 tests significant, and it is a loss: LR on ZooKeeper 3.9.0). Tree learners' point estimates are mostly
-  positive, LR's mostly negative. → [`results/ml_uplift_ci.csv`](results/ml_uplift_ci.csv)
-* **RQ4 (SHAP):** traditional metrics dominate; 0–6 of the top-10 EH features match a significant explanatory
-  predictor, always with the same sign. → [`results/shap_alignment.md`](results/shap_alignment.md), `results/new/*/ml/`
-* **Validity check (analyzer non-determinism):** over 10 JTratch runs per ZooKeeper release, only 6 flow metrics
-  change; catch/anti-pattern metrics never do. BSFC is stable on 2 of 3 releases and swings 0.041–0.458 on
-  ZooKeeper 3.6.0. → `results/new/*/variance/variance.md`
-* **Label-noise check (V2):** every issue–commit link is screened by four strict rules (revert, merge, tangled,
-  off-line fix version) and the models are refit on the strict labels. → `results/new/*/strict/`,
-  [`results/contexts_summary.md`](results/contexts_summary.md)
-* **Dashboard:** paste any public Java repository URL; the page runs the whole pipeline and shows data, models, ML
-  and SHAP. → [`dashboard/README.md`](dashboard/README.md)
+* **Reproduction (authors' data):** the released R scripts build "BSFC" from the anti-pattern data (bug D1). With a
+  one-line fix, **all 9 Table 4 R² values reproduce within ±0.004 and all 35 Table 5 entries to rounding.**
+  → [`results/reproduction_comparison.md`](results/reproduction_comparison.md)
+* **Replication (4 new releases, partial: approximate product and flow metrics):** Hibernate 5.1.0 keeps the paper's
+  ordering (BASE 0.238 < BSAP 0.264 < BSFC 0.275) on all labels, strict labels and every analyzer run, but the
+  bootstrap 95% intervals of both increases include 0 (check R7), so the evidence is **Weak**. On ZooKeeper
+  3.6.0 / 3.7.0 / 3.9.0 the EH models add nothing once the paper's retention rule is applied (S1: −0.006 to +0.035).
+  Significant EH predictors change from release to release.
+* **RQ3 (prediction):** no Holm-significant gain in 189 tests on all labels; on strict labels one random-forest gain
+  (Hibernate 5.1) was significant in only 3 of 5 new seeds (rule R6 needs 4), so RQ3 is a **null result**.
+  → [`results/multiseed_rq3.md`](results/multiseed_rq3.md)
+* **RQ4 (SHAP):** a traditional metric is the top feature in 6 of 7 contexts; 0–6 of the top-10 EH features match a
+  significant explanatory predictor.
+* **Reliability checks:** analyzer re-runs (only 6 flow metrics vary), strict relabelling of all 321 issue–commit
+  links, Holm correction, five extra seeds, bootstrap intervals, unit tests and a fresh-clone rerun in a newly created
+  environment (check R8) → [`results/rerun_check/rerun_comparison.md`](results/rerun_check/rerun_comparison.md)
+
+### Where each table and figure of the final report comes from
+
+Run everything through `./envrun.sh` (see below). Paths are relative to the repository root.
+
+| Report item | Command | Output |
+|---|---|---|
+| Table IV (reproduction), check C1 | `bash src/reproduce/fetch_package.sh`; `Rscript src/reproduce/run_original.R fixed`; `python src/reproduce/build_comparison.py` | `results/reproduce/fixed/`, `results/reproduction_comparison.md` |
+| Table III (contexts), new-release data | `python src/pipeline/run_target.py <id> --repeats 10` | `data/new/<id>/`, `results/new/<id>/` |
+| Fig. 2, Tables V–VI, Fig. 4, Fig. 6 | `Rscript src/reproduce/run_original.R fixed [--force-sig] --input data/new/<id>/input --out results/new/<id>`; `python src/ml/train_eval.py ...`; `python src/explain/shap_analysis.py ...`; `python src/reproduce/context_summary.py` | `results/contexts_summary.*`, `results/figures/fig_{r2_contexts_col,ml_uplift,shap_groups}.*` |
+| Fig. 3 (check C4) | `python -W ignore src/collect/analyzer_variance.py <id> --runs 10` | `results/new/<id>/variance/`, `results/figures/fig_bsfc_variance.*` |
+| Check C6 / C9 (strict labels) | `python -W ignore src/collect/strict_labels.py <id>`; `train_eval.py` on `results/new/<id>/strict/fixed/` | `results/new/<id>/strict/` |
+| Check R6, Fig. 5b | `train_eval.py --seed S --out results/new/<id>/strict/ml_seedS` (S = 2019…2023); `python src/ml/multiseed_summary.py` | `results/multiseed_rq3.*` |
+| Check R7, Fig. 5a | `Rscript src/reproduce/run_original.R fixed --dump-models --input data/new/hibernate-5.1/input --out <dir>`; `Rscript src/explain/bootstrap_r2_increase.R <dir>/fixed results/new/hibernate-5.1/bootstrap_r2 1000` | `results/new/hibernate-5.1/bootstrap_r2/` |
+| Fig. 1, Fig. 5 | `python src/reproduce/final_figures.py` | `results/figures/fig_{overview,robustness}.*` |
+| Check C8 / R8 | `python -m unittest discover -s tests`; `bash src/reproduce/rerun_check.sh <repo> <tag> <work dir>` | `results/rerun_check/` |
 
 ## Reproduce everything from scratch
 
@@ -82,6 +95,16 @@ for s in clone_repo run_analyzers; do ./envrun.sh python src/collect/$s.py hiber
 ./envrun.sh Rscript src/reproduce/run_original.R fixed --force-sig --input data/new/zookeeper-release-3.6.0/input --out results/new/zookeeper-release-3.6.0
 ./envrun.sh python -W ignore src/collect/strict_labels.py zookeeper-release-3.6.0
 ./envrun.sh python src/reproduce/context_summary.py
+
+# Final report: checks R6-R8 and the two added figures (docs/DECISION_RULES.md)
+for S in 2019 2020 2021 2022 2023; do for t in hibernate-5.1 zookeeper-release-3.6.0 zookeeper-release-3.7.0 zookeeper-release-3.9.0; do
+  ./envrun.sh python src/ml/train_eval.py --data results/new/$t/strict/fixed/all_no_missing_regenerated.csv \
+    --groups results/new/$t/strict/fixed/metric_groups.csv --projects $t --repeats 10 --seed $S --out results/new/$t/strict/ml_seed$S; done; done
+./envrun.sh python src/ml/multiseed_summary.py                                       # R6 (~100 min in total)
+./envrun.sh Rscript src/reproduce/run_original.R fixed --dump-models --input data/new/hibernate-5.1/input --out build/r7_hibernate
+./envrun.sh Rscript src/explain/bootstrap_r2_increase.R build/r7_hibernate/fixed results/new/hibernate-5.1/bootstrap_r2 1000   # R7
+./envrun.sh python src/reproduce/final_figures.py                                    # Fig. 1 and Fig. 5 of the final report
+bash src/reproduce/rerun_check.sh <repo URL or path> final-paper <empty work dir>     # R8: fresh clone + new env, ~32 min
 
 # Dashboard: paste a repository link, get the full pipeline's results (see dashboard/README.md)
 ./envrun.sh python dashboard/app.py     # http://localhost:8000/
