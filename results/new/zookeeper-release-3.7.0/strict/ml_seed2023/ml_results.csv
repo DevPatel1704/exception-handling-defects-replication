@@ -1,0 +1,13 @@
+project,learner,feature_set,n_features,prevalence,pr_auc_mean,pr_auc_std,roc_auc_mean,roc_auc_std,f1_mean,f1_std
+zookeeper-release-3.7.0,LR,TRAD,17,0.0947,0.6171,0.2400,0.8448,0.1110,0.4053,0.1502
+zookeeper-release-3.7.0,RF,TRAD,17,0.0947,0.5796,0.2148,0.8382,0.1094,0.4412,0.2557
+zookeeper-release-3.7.0,XGB,TRAD,17,0.0947,0.5504,0.2294,0.8128,0.1410,0.4509,0.2769
+zookeeper-release-3.7.0,LR,TRAD+FLOW,73,0.0947,0.5459,0.2281,0.7646,0.1761,0.4665,0.1812
+zookeeper-release-3.7.0,RF,TRAD+FLOW,73,0.0947,0.6044,0.2268,0.8508,0.1079,0.4156,0.2920
+zookeeper-release-3.7.0,XGB,TRAD+FLOW,73,0.0947,0.5841,0.2159,0.8462,0.1252,0.4495,0.2532
+zookeeper-release-3.7.0,LR,TRAD+AP,60,0.0947,0.4292,0.1992,0.7786,0.1422,0.4648,0.2049
+zookeeper-release-3.7.0,RF,TRAD+AP,60,0.0947,0.5815,0.2202,0.8855,0.0820,0.3591,0.2850
+zookeeper-release-3.7.0,XGB,TRAD+AP,60,0.0947,0.6066,0.2432,0.8566,0.1349,0.4631,0.2735
+zookeeper-release-3.7.0,LR,TRAD+EH,116,0.0947,0.5564,0.2373,0.7712,0.1826,0.5222,0.2073
+zookeeper-release-3.7.0,RF,TRAD+EH,116,0.0947,0.6286,0.2327,0.8754,0.1050,0.4211,0.3179
+zookeeper-release-3.7.0,XGB,TRAD+EH,116,0.0947,0.6304,0.2374,0.8589,0.1459,0.5035,0.2858

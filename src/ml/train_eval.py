@@ -80,6 +80,7 @@ ALPHA = 0.05
 
 
 def main() -> None:
+    global SEED
     ap = argparse.ArgumentParser()
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--repeats", type=int, default=10)
@@ -88,9 +89,11 @@ def main() -> None:
     ap.add_argument("--projects", default=",".join(PROJECTS))
     ap.add_argument("--out", type=Path, default=RES)
     ap.add_argument("--title", default=None)
+    ap.add_argument("--seed", type=int, default=SEED, help="random seed for the CV splits and learners (default 2018)")
     ap.add_argument("--from-folds", action="store_true",
                     help="skip training; rebuild ml_results/ml_uplift/ml_results.md from <out>/ml_folds.csv")
     a = ap.parse_args()
+    SEED = a.seed          # used by make_learner, the CV splitter and the summary header
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     if a.from_folds:

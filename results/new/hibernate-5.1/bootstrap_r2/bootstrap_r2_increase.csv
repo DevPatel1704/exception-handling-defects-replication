@@ -1,0 +1,3 @@
+"comparison","observed","ci_low","ci_high","share_resamples_above_zero","failed_fits","resamples","files","includes_zero"
+"BSFC - BASE",0.0434615249963614,-0.00198929754000982,0.110497900093243,0.966,0,1000,404,TRUE
+"BSAP - BASE",0.0224815345421703,-0.0169976570853268,0.086012583545034,0.822,0,1000,404,TRUE

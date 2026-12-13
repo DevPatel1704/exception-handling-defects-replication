@@ -176,6 +176,22 @@ collect <- function(models, things) {
 collect(models_2_BASE, model_things_2_BASE)
 collect(models_2_BSAP, model_things_2_BSAP)
 collect(models_2_BSFC, model_things_2_BSFC)
+
+# Optional (--dump-models): save each presented (CAT) model's data and final formula, for check R7 (bootstrap interval
+# of the R2 increase, src/explain/bootstrap_r2_increase.R). Does not change any other output.
+if ("--dump-models" %in% args) {
+  dump_models <- function(models, things) {
+    for (i in seq_along(models)) {
+      m <- models[[i]]; t <- things[[i]]
+      if (!startsWith(m$name, "CAT.") || is.null(t$final_form) || is.na(t$final_form) || t$final_form == "NA") next
+      write.csv(m$data, file.path(out, paste0("model_data_", m$name, ".csv")), row.names = FALSE)
+      writeLines(as.character(t$final_form), file.path(out, paste0("final_form_", m$name, ".txt")))
+    }
+  }
+  dump_models(models_2_BASE, model_things_2_BASE)
+  dump_models(models_2_BSAP, model_things_2_BSAP)
+  dump_models(models_2_BSFC, model_things_2_BSFC)
+}
 write.csv(do.call(rbind, predictor_rows), file.path(out, "predictors_simplified.csv"), row.names = FALSE)
 
 writeLines(c(paste("mode:", mode), paste("force_sig:", force_sig), paste("seed:", SEED),
