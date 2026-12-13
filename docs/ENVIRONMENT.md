@@ -75,3 +75,11 @@ Pinned in [`requirements.txt`](../requirements.txt).
 ./envrun.sh python -c "import sys,pandas,numpy,scipy,sklearn,xgboost,shap,matplotlib,lizard; print(sys.version); [print(m.__name__, getattr(m,'__version__',getattr(m,'version',''))) for m in (pandas,numpy,scipy,sklearn,xgboost,shap,matplotlib,lizard)]"
 ./envrun.sh java -version
 ```
+
+## Change found by check R8 (2026-12-13): `mkl` pin
+
+Recreating the environment from a fresh clone failed: `mkl=2026.2.0`, the build used for all results, has been
+withdrawn from conda-forge (only 2026.2.1 remains, and it needs a newer `tbb` than the pinned 2023.1.0).
+`environment.yml` now pins `mkl=2026.1.0`; a dry-run solve shows that this is the only package that changes. MKL
+provides BLAS/LAPACK only; check R8 (`results/rerun_check/rerun_comparison.md`) reran the models and RQ3 in the
+new environment and compares them with the committed results.
